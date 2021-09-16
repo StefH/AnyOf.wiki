@@ -1,5 +1,8 @@
 # AnyOf.Newtonsoft.Json
 
+This package contains a AnyOfJsonConverter which can:
+- Deserialize a json to a C# class which contains a `AnyOf<TFirst, ...>` class
+- Serializie a C# class which contains a `AnyOf<TFirst, ...>` class to a valid json
 
 
 ## Usage
