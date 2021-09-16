@@ -1,0 +1,82 @@
+# AnyOf.Newtonsoft.Json
+
+
+
+## Usage
+
+### C# Classes
+``` c#
+public class Mapping
+{
+    public string Id { get; set; }
+
+    public AnyOf<ResponseAnyOfFirst, ResponseAnyOfSecond, ResponseAnyOfThird> Response { get; set; }
+}
+```
+
+``` c#
+public class ResponseAnyOfFirst
+{
+    public int Median { get; set; }
+
+    public double Sigma { get; set; }
+
+    public string Type { get; set; }
+}
+```
+
+``` c#
+public class ResponseAnyOfSecond
+{
+    public int Lower { get; set; }
+
+    public string Type { get; set; }
+
+    public int Upper { get; set; }
+}
+```
+
+``` c#
+public class ResponseAnyOfThird
+{
+    public int Status { get; set; }
+
+    public string StatusMessage { get; set; }
+}
+```
+
+### JSON Option 1
+
+**mappingAsJson** is:
+``` json
+{
+  "Id": null,
+  "Response": {
+    "Status": 0,
+    "StatusMessage": "test"
+  }
+}
+```
+
+### Deserialize
+``` c#
+var mapping = JsonConvert.DeserializeObject<Mapping>(mappingAsJson, new AnyOfJsonConverter());
+```
+
+### Serialize
+``` c#
+var mapping = new Mapping
+{
+    Id = "123",
+    Response = new ResponseAnyOfThird
+    {
+        Status = 404,
+        StatusMessage = "Not Found",
+        Body = "x"
+    }
+};
+
+string mappingAsJson = JsonConvert.SerializeObject(mapping, Formatting.Indented, new AnyOfJsonConverter());
+```
+
+
